@@ -1,0 +1,62 @@
+project_name:
+  type: str
+  help: "Project name (kebab-case)?"
+
+module_name:
+  type: str
+  help: "Module name (snake_case, auto-generated)?"
+  default: "{{ project_name|lower|replace('-', '_') }}"
+
+description:
+  type: str
+  help: "Project description?"
+
+author:
+  type: str
+  help: "Author name?"
+  default: "Mariusz Woloszyn"
+
+python_version:
+  type: str
+  help: "Python version (e.g., 3.12, 3.13)?"
+  default: "3.13"
+
+# Dev tooling options only
+use_ruff:
+  type: bool
+  help: "Use Ruff for linting/formatting?"
+  default: true
+
+use_black:
+  type: bool
+  help: "Use Black for code formatting (in addition to Ruff)?"
+  default: true
+
+use_mypy:
+  type: bool
+  help: "Use MyPy for type checking?"
+  default: true
+
+use_basedpyright:
+  type: bool
+  help: "Use BasedPyright for type checking?"
+  default: true
+
+use_precommit:
+  type: bool
+  help: "Set up pre-commit hooks?"
+  default: true
+
+use_pytest:
+  type: bool
+  help: "Set up pytest for testing?"
+  default: true
+
+# Post-generation tasks
+_tasks:
+  - "git init"
+  - "uv python install {{ python_version }}"
+  - "uv sync"
+  - "uv run pre-commit install"
+  - "git add ."
+  - "git commit -m 'initial commit from template'"

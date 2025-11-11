@@ -1,0 +1,56 @@
+# Pre-commit hooks configuration
+# Install: pre-commit install
+# Run manually: pre-commit run --all-files
+# Update hooks: pre-commit autoupdate
+
+repos:
+  # General file checks (always included)
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+        name: Remove trailing whitespace
+      - id: end-of-file-fixer
+        name: Fix end of files
+
+{% if use_ruff %}
+  # Ruff via uv run (uses your uv environment)
+  - repo: local
+    hooks:
+      - id: ruff
+        name: Ruff linting and import sorting
+        entry: uv run ruff check --fix
+        language: system
+        pass_filenames: true
+        types: [python]
+      - id: ruff-format
+        name: Ruff code formatting
+        entry: uv run ruff format --check
+        language: system
+        pass_filenames: true
+        types: [python]
+{% endif %}
+
+{% if use_black %}
+  # Black via uv run
+  - repo: local
+    hooks:
+      - id: black
+        name: Black code formatting check
+        entry: uv run black --check
+        language: system
+        pass_filenames: true
+        types: [python]
+{% endif %}
+
+{% if use_mypy %}
+  # MyPy via uv run (shares your environment and type stubs)
+  - repo: local
+    hooks:
+      - id: mypy
+        name: MyPy type checking via uv
+        entry: uv run mypy
+        language: system
+        pass_filenames: false
+        args: ["src/"]
+        types: [python]{% endif %}
