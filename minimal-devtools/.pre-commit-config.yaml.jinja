@@ -25,7 +25,7 @@ repos:
         types: [python]
       - id: ruff-format
         name: Ruff code formatting
-        entry: uv run ruff format --check
+        entry: uv run --frozen ruff format --check
         language: system
         pass_filenames: true
         types: [python]
@@ -37,7 +37,7 @@ repos:
     hooks:
       - id: black
         name: Black code formatting check
-        entry: uv run black --check
+        entry: uv run --frozen black --check
         language: system
         pass_filenames: true
         types: [python]
@@ -49,8 +49,7 @@ repos:
     hooks:
       - id: mypy
         name: MyPy type checking via uv
-        entry: uv run mypy
+        entry: uv run --frozen mypy
         language: system
-        pass_filenames: false
-        args: ["src/"]
+        pass_filenames: true
         types: [python]{% endif %}
